@@ -13,6 +13,7 @@ const Login = () => {
   const [errors, setErrors] = useState({})
   const [isLoading, setIsLoading] = useState(false)
   const [loginError, setLoginError] = useState('')
+  const [rememberMe, setRememberMe] = useState(true)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -67,7 +68,7 @@ const Login = () => {
       await new Promise(resolve => setTimeout(resolve, 1000))
       
       // Tentar fazer login
-      await login(formData.email, formData.password)
+      await login(formData.email, formData.password, rememberMe)
       
       // Redirecionar para a página principal após login bem-sucedido
       navigate('/home')
@@ -94,7 +95,7 @@ const Login = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="login-form" autoComplete="off">
+        <form onSubmit={handleSubmit} className="login-form" autoComplete="on">
           <div className="form-group">
             <label htmlFor="email">Email</label>
             <input
@@ -106,7 +107,7 @@ const Login = () => {
               className={errors.email ? 'error' : ''}
               placeholder="Digite seu email"
               disabled={isLoading}
-              autoComplete="off"
+              autoComplete="username"
             />
             {errors.email && <span className="error-message">{errors.email}</span>}
           </div>
@@ -122,18 +123,21 @@ const Login = () => {
               className={errors.password ? 'error' : ''}
               placeholder="Digite sua senha"
               disabled={isLoading}
-              autoComplete="off"
+              autoComplete="current-password"
             />
             {errors.password && <span className="error-message">{errors.password}</span>}
           </div>
 
           <div className="form-options">
             <label className="checkbox-container">
-              <input type="checkbox" />
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+              />
               <span className="checkmark"></span>
               Lembrar de mim
             </label>
-            <a href="#" className="forgot-password">Esqueceu a senha?</a>
           </div>
 
           <button 

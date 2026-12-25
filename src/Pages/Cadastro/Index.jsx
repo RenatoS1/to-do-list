@@ -66,9 +66,9 @@ const Cadastro = () => {
       newErrors.confirmarSenha = 'Senhas não coincidem'
     }
 
-    if (formData.telefone && !/^[\d\s\-(\\)]+$/.test(formData.telefone)) {
-        newErrors.telefone = 'Telefone inválido';
-      }
+    if (formData.telefone && !/^[\d\s()+-]+$/.test(formData.telefone)) {
+      newErrors.telefone = 'Telefone inválido'
+    }
 
     if (!aceiteTermos) {
       newErrors.termos = 'Você deve aceitar os termos de uso'
@@ -120,7 +120,7 @@ const Cadastro = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="cadastro-form" autoComplete="off">
+        <form onSubmit={handleSubmit} className="cadastro-form" autoComplete="on">
           <div className="form-group">
             <label htmlFor="nome">Nome Completo</label>
             <input
@@ -132,7 +132,7 @@ const Cadastro = () => {
               className={errors.nome ? 'error' : ''}
               placeholder="Digite seu nome completo"
               disabled={isLoading}
-              autoComplete="off"
+              autoComplete="name"
             />
             {errors.nome && <span className="error-message">{errors.nome}</span>}
           </div>
@@ -148,7 +148,7 @@ const Cadastro = () => {
               className={errors.email ? 'error' : ''}
               placeholder="Digite seu email"
               disabled={isLoading}
-              autoComplete="off"
+              autoComplete="email"
             />
             {errors.email && <span className="error-message">{errors.email}</span>}
           </div>
@@ -164,7 +164,7 @@ const Cadastro = () => {
               className={errors.telefone ? 'error' : ''}
               placeholder="(11) 99999-9999"
               disabled={isLoading}
-              autoComplete="off"
+              autoComplete="tel"
             />
             {errors.telefone && <span className="error-message">{errors.telefone}</span>}
           </div>
@@ -180,7 +180,7 @@ const Cadastro = () => {
               className={errors.senha ? 'error' : ''}
               placeholder="Digite sua senha"
               disabled={isLoading}
-              autoComplete="off"
+              autoComplete="new-password"
             />
             {errors.senha && <span className="error-message">{errors.senha}</span>}
           </div>
@@ -196,7 +196,7 @@ const Cadastro = () => {
               className={errors.confirmarSenha ? 'error' : ''}
               placeholder="Confirme sua senha"
               disabled={isLoading}
-              autoComplete="off"
+              autoComplete="new-password"
             />
             {errors.confirmarSenha && <span className="error-message">{errors.confirmarSenha}</span>}
           </div>
@@ -209,7 +209,7 @@ const Cadastro = () => {
                 onChange={(e) => setAceiteTermos(e.target.checked)}
               />
               <span className="checkmark"></span>
-              Aceito os <a href="#" className="terms-link">termos de uso</a> e <a href="#" className="terms-link">política de privacidade</a>
+              Aceito os termos de uso e a política de privacidade
             </label>
             {errors.termos && <span className="error-message">{errors.termos}</span>}
           </div>

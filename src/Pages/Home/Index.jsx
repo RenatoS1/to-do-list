@@ -54,7 +54,7 @@ export function Home() {
                         value={novaTarefa}
                         onChange={(e) => setNovaTarefa(e.target.value)}
                         placeholder="Adicionar nova tarefa..."
-                        onKeyPress={(e) => e.key === 'Enter' && handleAdicionarTarefa()}
+                        onKeyDown={(e) => e.key === 'Enter' && handleAdicionarTarefa()}
                     />
                     <button onClick={handleAdicionarTarefa} className="add-btn">
                         Adicionar
@@ -74,10 +74,8 @@ export function Home() {
                                     <input
                                         type="checkbox"
                                         checked={tarefa.completed}
-                                        onChange={() => {
-                                            console.log('Checkbox clicked:', tarefa.id)
-                                            toggleTask(tarefa.id)
-                                        }}
+                                        onChange={() => toggleTask(tarefa.id)}
+                                        aria-label={`Marcar "${tarefa.text}" como ${tarefa.completed ? 'pendente' : 'concluída'}`}
                                     />
                                 </div>
                                 <div className="task-content">
@@ -86,13 +84,11 @@ export function Home() {
                                         {new Date(tarefa.createdAt).toLocaleDateString('pt-BR')}
                                     </span>
                                 </div>
-                                <button 
-                                    onClick={() => {
-                                        console.log('Remove button clicked:', tarefa.id)
-                                        removeTask(tarefa.id)
-                                    }}
+                                <button
+                                    onClick={() => removeTask(tarefa.id)}
                                     className="remove-btn"
                                     title="Remover tarefa"
+                                    aria-label={`Remover tarefa "${tarefa.text}"`}
                                 >
                                     ×
                                 </button>

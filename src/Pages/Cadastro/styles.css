@@ -143,7 +143,16 @@
 }
 
 .checkbox-container input[type="checkbox"] {
-  display: none;
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  opacity: 0;
+}
+
+.checkbox-container input[type="checkbox"]:focus-visible + .checkmark {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
 }
 
 .checkmark {
@@ -172,18 +181,6 @@
   color: var(--text-primary);
   font-size: 12px;
   font-weight: bold;
-}
-
-.terms-link {
-  color: var(--accent-primary);
-  text-decoration: none;
-  font-weight: 600;
-  transition: color var(--transition-normal);
-}
-
-.terms-link:hover {
-  color: var(--accent-secondary);
-  text-decoration: underline;
 }
 
 .cadastro-button {
